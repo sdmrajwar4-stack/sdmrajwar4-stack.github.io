@@ -1,8 +1,114 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="monetag" content="1eac2de9541465dfc43c1f37f1775f9e">
-  <meta http-equiv="refresh" content="0; url=https://sdmrajwar4-stack.github.io/Linkss/">
+  <title>Unlocking Your Link...</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: #0b0f19;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 16px;
+      text-align: center;
+    }
+    .card {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 16px;
+      padding: 28px 22px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    h1 { font-size: 20px; margin-bottom: 8px; color: #38bdf8; }
+    p { font-size: 14px; color: #94a3b8; margin-bottom: 20px; }
+    .timer-circle {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: 4px solid #38bdf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 700;
+      margin: 0 auto 20px;
+      color: #fff;
+    }
+    .btn {
+      display: none;
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn.show { display: inline-block; }
+  </style>
+
+  <!-- Monetag In-Page Push (Zone 12434921) -->
+  <script>(function(s){s.dataset.zone='12434921',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+  <!-- Monetag Vignette Banner (Zone 12434925) -->
+  <script>(function(s){s.dataset.zone='12434925',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 </head>
-<body>Loading...</body>
+<body>
+
+  <div class="card">
+    <h1>Preparing Your Link</h1>
+    <p id="status-text">Please wait while we verify and unlock the direct website link...</p>
+    <div class="timer-circle" id="countdown">8</div>
+    <button id="go-btn" class="btn">Open Website Now &rarr;</button>
+  </div>
+
+  <script>
+    const adsterraSmartlink = "https://asiafilm.org/4/853e3c70c8ebd2e2e5b54ad8b5d43f70";
+
+    const params = new URLSearchParams(window.location.search);
+    const targetUrl = params.get("url");
+    const countdownEl = document.getElementById("countdown");
+    const statusText = document.getElementById("status-text");
+    const goBtn = document.getElementById("go-btn");
+
+    let timeLeft = 8;
+
+    if (!targetUrl || !targetUrl.startsWith("http")) {
+      statusText.textContent = "Invalid or missing link. Please open the link from our Telegram channel.";
+      countdownEl.style.display = "none";
+    } else {
+      const timer = setInterval(() => {
+        timeLeft--;
+        countdownEl.textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          countdownEl.style.display = "none";
+          statusText.textContent = "Your link is ready! Click below to continue.";
+          goBtn.classList.add("show");
+        }
+      }, 1000);
+
+      goBtn.addEventListener("click", () => {
+        if (adsterraSmartlink && adsterraSmartlink.startsWith("http")) {
+          window.open(targetUrl, "_blank");
+          window.location.href = adsterraSmartlink;
+        } else {
+          window.location.href = targetUrl;
+        }
+      });
+    }
+  </script>
+</body>
 </html>
